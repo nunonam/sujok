@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ===== Light Theme (default) ===== */
+:root {
+  --background: #ffffff;
+  --background-secondary: #f5f5f5;
+  --foreground: #171717;
+  --foreground-muted: #737373;
+  --primary: #7C3AED;
+  --primary-hover: #6D28D9;
+  --primary-light: #f3f0ff;
+  --card-bg: #ffffff;
+  --card-border: #e5e5e5;
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --divider: #e5e5e5;
+}
+
+/* ===== Dark Theme ===== */
+.dark {
+  --background: #0a0a0a;
+  --background-secondary: #141414;
+  --foreground: #ededed;
+  --foreground-muted: #a3a3a3;
+  --primary: #8B5CF6;
+  --primary-hover: #A78BFA;
+  --primary-light: #1a1025;
+  --card-bg: #1a1a1a;
+  --card-border: #2a2a2a;
+  --header-bg: rgba(10, 10, 10, 0.8);
+  --divider: #1f1f1f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-header-bg: var(--header-bg);
+  --color-divider: var(--divider);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Smooth scroll for anchor navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling for dark mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #141414;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+/* Carousel animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.animate-scroll-left:hover {
+  animation-play-state: paused;
+}
